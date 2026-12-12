@@ -97,10 +97,10 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006
-  HTTP-Tinyish-0.20
-    pathname: M/MI/MIYAGAWA/HTTP-Tinyish-0.20.tar.gz
+  HTTP-Tinyish-0.21
+    pathname: M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
     provides:
-      HTTP::Tinyish 0.20
+      HTTP::Tinyish 0.21
       HTTP::Tinyish::Base undef
       HTTP::Tinyish::Curl undef
       HTTP::Tinyish::HTTPTiny undef

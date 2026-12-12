@@ -3,7 +3,7 @@ requires( 'Class::Accessor::Lite', '== 0.08' );
 requires( 'Encode',                '== 3.25' );
 requires( 'Exporter::Lite',        '== 0.09' );
 requires( 'HTML5::DOM',            '== 1.26' );
-requires( 'HTTP::Tinyish',         '== 0.20' );
+requires( 'HTTP::Tinyish',         '== 0.21' );
 requires( 'JSON::XS',              '== 4.06' );
 requires( 'Module::Load',          '== 0.36' );
 requires( 'Net::LibIDN',           '== 0.12' );
