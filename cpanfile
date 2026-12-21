@@ -5,7 +5,7 @@ requires( 'Exporter::Lite',        '== 0.09' );
 requires( 'HTML5::DOM',            '== 1.26' );
 requires( 'HTTP::Tinyish',         '== 0.20' );
 requires( 'JSON::XS',              '== 4.06' );
-requires( 'Module::Load',          '== 0.36' );
+requires( 'Module::Load',          '== 0.40' );
 requires( 'Net::LibIDN',           '== 0.12' );
 requires( 'Perl::Tidy',            '== 20260826' );
 requires( 'Test2::V0',             '== 1.302226' );

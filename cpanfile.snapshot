@@ -130,6 +130,13 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 6.52
       Types::Serialiser 0
       common::sense 0
+  Module-Load-0.40
+    pathname: B/BI/BINGOS/Module-Load-0.40.tar.gz
+    provides:
+      Module::Load 0.40
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0.94
   Net-LibIDN-0.12
     pathname: T/TH/THOR/Net-LibIDN-0.12.tar.gz
     provides:
