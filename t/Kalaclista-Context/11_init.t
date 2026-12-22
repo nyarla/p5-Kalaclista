@@ -15,10 +15,7 @@ subtest init => sub {
         dirs    => {
           detect => qr{^t$},
         },
-        env => Kalaclista::Context::Environment->new(
-          stage => 'test',
-          on    => 'local',
-        ),
+        env => Kalaclista::Context::Environment->detect,
       );
     },
     'This module shoule be initialisable'

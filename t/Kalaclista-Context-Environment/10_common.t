@@ -1,74 +1,82 @@
 #!/usr/bin/env perl
 
-use strict;
-use warnings;
+use v5.42;
+use utf8;
 
-use Test2::V0;
+use Test2::Util::Importer 'Test2::Tools::Subtest' => 'subtest_buffered' => { -as => 'subtest' };
+use Test2::Tools::Basic qw(ok done_testing);
 
 use Kalaclista::Context::Environment;
 
-subtest stage => sub {
-  subtest production => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'production', on => 'runtime' );
+subtest production => sub {
+  local $ENV{'KALACLISTA_ENV'} = 'production';
 
-    ok $env->production;
-    ok !$env->development;
-    ok !$env->staging;
-    ok !$env->test;
-  };
+  my $env = Kalaclista::Context::Environment->detect;
 
-  subtest development => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'development', on => 'runtime' );
-
-    ok !$env->production;
-    ok $env->development;
-    ok !$env->staging;
-    ok !$env->test;
-  };
-
-  subtest staging => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'staging', on => 'runtime' );
-
-    ok !$env->production;
-    ok !$env->development;
-    ok $env->staging;
-    ok !$env->test;
-  };
-
-  subtest test => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'test', on => 'runtime' );
-
-    ok !$env->production;
-    ok !$env->development;
-    ok !$env->staging;
-    ok $env->test;
-  };
+  ok $env->production,   'Detect as production environment.';
+  ok !$env->staging,     'This is not the staging environment.';
+  ok !$env->development, 'This is not the development environment.';
+  ok !$env->test,        'This is not the test environment.';
+  ok !$env->unknown,     'This is not the unknown environment.';
 };
 
-subtest on => sub {
-  subtest runtime => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'test', on => 'runtime' );
+subtest staging => sub {
+  local $ENV{'KALACLISTA_ENV'} = 'staging';
 
-    ok $env->runtime;
-    ok !$env->local;
-    ok !$env->ci;
-  };
+  my $env = Kalaclista::Context::Environment->detect;
 
-  subtest local => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'test', on => 'local' );
+  ok !$env->production,  'This is not production environment.';
+  ok $env->staging,      'Detect as staging environment.';
+  ok !$env->development, 'This is not the development environment.';
+  ok !$env->test,        'This is not the test environment.';
+  ok !$env->unknown,     'This is not the unknown environment.';
+};
 
-    ok !$env->runtime;
-    ok $env->local;
-    ok !$env->ci;
-  };
+subtest development => sub {
+  local $ENV{'KALACLISTA_ENV'} = 'development';
 
-  subtest ci => sub {
-    my $env = Kalaclista::Context::Environment->new( stage => 'test', on => 'ci' );
+  my $env = Kalaclista::Context::Environment->detect;
 
-    ok !$env->runtime;
-    ok !$env->local;
-    ok $env->ci;
-  };
+  ok !$env->production, 'This is not production environment.';
+  ok !$env->staging,    'This is not the staging environment.';
+  ok $env->development, 'Detect as development environment.';
+  ok !$env->test,       'This is not the test environment.';
+  ok !$env->unknown,    'This is not the unknown environment.';
+
+};
+
+subtest test => sub {
+  local $ENV{'KALACLISTA_ENV'} = 'test';
+
+  my $env = Kalaclista::Context::Environment->detect;
+
+  ok !$env->production,  'This is not production environment.';
+  ok !$env->staging,     'This is not the staging environment.';
+  ok !$env->development, 'This is not the development environment.';
+  ok $env->test,         'Detect as test environment.';
+  ok !$env->unknown,     'This is not the unknown environment.';
+};
+
+subtest test => sub {
+  local $ENV{'KALACLISTA_ENV'} = 'unsupported value';
+
+  my $env = Kalaclista::Context::Environment->detect;
+
+  ok !$env->production,  'This is not production environment.';
+  ok !$env->staging,     'This is not the staging environment.';
+  ok !$env->development, 'This is not the development environment.';
+  ok !$env->test,        'This is not the test environment.';
+  ok $env->unknown,      'Detect as unknown environment.';
+};
+
+subtest auto_detect => sub {
+  my $env = Kalaclista::Context::Environment->detect;
+
+  ok !$env->production,  'This is not production environment.';
+  ok !$env->staging,     'This is not the staging environment.';
+  ok !$env->development, 'This is not the development environment.';
+  ok $env->test,         'Detect as test environment.';
+  ok !$env->unknown,     'This is not the unknown environment.';
 };
 
 done_testing;

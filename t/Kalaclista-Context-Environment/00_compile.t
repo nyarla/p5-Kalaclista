@@ -1,20 +1,10 @@
 #!/usr/bin/env perl
 
-use strict;
-use warnings;
+use v5.42;
+use utf8;
 
-use Test2::V0;
+use Test2::Tools::Basic qw(done_testing);
 
-subtest use => sub {
-  my $success = lives {
-    eval 'use Kalaclista::Context::Environment';
-    if ($@) {
-      diag $@;
-      die $@;
-    }
-  };
-
-  ok $success;
-};
+use ok 'Kalaclista::Context::Environment';
 
 done_testing;
