@@ -21,7 +21,7 @@ class Kalaclista::Context::Environment {
       $env = 'unknown';
     }
 
-    return Kalaclista::Context::Environment->new( env => $env );
+    return $class->new( env => $env );
   }
 
   method production  { $env eq 'production' }
