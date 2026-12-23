@@ -29,7 +29,7 @@ class Kalaclista::Context::Path {
     my $cache = $root->child('cache');
     my $src   = $root->child('src');
 
-    $global = Kalaclista::Context::Path->new(
+    $global = $class->new(
       root  => $root,
       dist  => $dist,
       cache => $cache,
