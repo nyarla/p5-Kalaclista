@@ -5,20 +5,14 @@ use warnings;
 
 use Test2::V0;
 use Text::HyperScript qw(h);
+use URI::Fast;
 
-use Kalaclista::Context;
+use Kalaclista::Path;
 use Kalaclista::Data::Entry;
 
 use Kalaclista::Generators::SitemapXML;
 
 sub main {
-  my $c = Kalaclista::Context->init(
-    baseURI => URI::Fast->new("https://example.com"),
-    dirs    => {
-      detect => qr{^t$},
-    },
-  );
-
   my $entries = [
     Kalaclista::Data::Entry->new(
       title   => '',
