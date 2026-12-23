@@ -12,10 +12,8 @@ subtest init => sub {
     try_ok {
       Kalaclista::Context->init(
         baseURI => 'http://example.com',
-        dirs    => {
-          detect => qr{^t$},
-        },
-        env => Kalaclista::Context::Environment->detect,
+        dirs    => qr{^t$},
+        env     => Kalaclista::Context::Environment->detect,
       );
     },
     'This module shoule be initialisable'
@@ -31,7 +29,7 @@ subtest baseURI => sub {
 };
 
 subtest dirs => sub {
-  isa_ok( Kalaclista::Context->instance->dirs, 'Kalaclista::Data::Directory' );
+  isa_ok( Kalaclista::Context->instance->dirs, 'Kalaclista::Context::Path' );
 };
 
 subtest env => sub {

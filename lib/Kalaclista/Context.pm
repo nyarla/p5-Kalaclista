@@ -6,14 +6,15 @@ no warnings qw(experimental);
 use URI::Fast;
 
 use Kalaclista::Context::Environment;
-use Kalaclista::Data::Directory;
+use Kalaclista::Context::Path;
+
 use Kalaclista::Data::WebSite;
 
 class Kalaclista::Context {
-  field $baseURI : param;
-  field $dirs : param;
-  field $env : param;
-  field $website : param  = undef;
+  field $baseURI  : param;
+  field $dirs     : param;
+  field $env      : param;
+  field $website  : param = undef;
   field $sections : param = undef;
 
   sub init {
@@ -21,7 +22,7 @@ class Kalaclista::Context {
     my %args  = @_;
 
     my $uri = URI::Fast->new( $args{'baseURI'} );
-    my $dir = Kalaclista::Data::Directory->instance( $args{'dirs'}->%* );
+    my $dir = Kalaclista::Context::Path->detect( $args{'dirs'} );
 
     my $instance = $class->new(
       baseURI => $uri,

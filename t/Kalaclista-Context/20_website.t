@@ -8,10 +8,8 @@ use Test2::V0;
 use Kalaclista::Context;
 
 my $c = Kalaclista::Context->init(
-  baseURI => 'https://example.com',
-  dirs    => {
-    detect => qr{^t$},
-  },
+  baseURI    => 'https://example.com',
+  dirs       => qr{^t$},
   production => !!0,
 );
 
