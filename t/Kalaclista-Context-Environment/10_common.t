@@ -4,7 +4,8 @@ use v5.42;
 use utf8;
 
 use Test2::Util::Importer 'Test2::Tools::Subtest' => 'subtest_buffered' => { -as => 'subtest' };
-use Test2::Tools::Basic qw(ok done_testing);
+use Test2::Tools::Basic   qw(ok done_testing);
+use Test2::Tools::Compare qw(is);
 
 use Kalaclista::Context::Environment;
 
@@ -18,6 +19,8 @@ subtest production => sub {
   ok !$env->development, 'This is not the development environment.';
   ok !$env->test,        'This is not the test environment.';
   ok !$env->unknown,     'This is not the unknown environment.';
+
+  is $env->env, 'production', 'The env accessor has the correct value.';
 };
 
 subtest staging => sub {
@@ -30,6 +33,8 @@ subtest staging => sub {
   ok !$env->development, 'This is not the development environment.';
   ok !$env->test,        'This is not the test environment.';
   ok !$env->unknown,     'This is not the unknown environment.';
+
+  is $env->env, 'staging', 'The env accessor has the correct value.';
 };
 
 subtest development => sub {
@@ -43,6 +48,7 @@ subtest development => sub {
   ok !$env->test,       'This is not the test environment.';
   ok !$env->unknown,    'This is not the unknown environment.';
 
+  is $env->env, 'development', 'The env accessor has the correct value.';
 };
 
 subtest test => sub {
@@ -55,9 +61,11 @@ subtest test => sub {
   ok !$env->development, 'This is not the development environment.';
   ok $env->test,         'Detect as test environment.';
   ok !$env->unknown,     'This is not the unknown environment.';
+
+  is $env->env, 'test', 'The env accessor has the correct value.';
 };
 
-subtest test => sub {
+subtest unknown => sub {
   local $ENV{'KALACLISTA_ENV'} = 'unsupported value';
 
   my $env = Kalaclista::Context::Environment->detect;
@@ -67,6 +75,8 @@ subtest test => sub {
   ok !$env->development, 'This is not the development environment.';
   ok !$env->test,        'This is not the test environment.';
   ok $env->unknown,      'Detect as unknown environment.';
+
+  is $env->env, 'unknown', 'The env accessor has the correct value.';
 };
 
 subtest auto_detect => sub {
@@ -77,6 +87,8 @@ subtest auto_detect => sub {
   ok !$env->development, 'This is not the development environment.';
   ok $env->test,         'Detect as test environment.';
   ok !$env->unknown,     'This is not the unknown environment.';
+
+  is $env->env, 'test', 'The env accessor has the correct value.';
 };
 
 done_testing;

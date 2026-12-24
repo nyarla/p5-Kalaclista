@@ -5,7 +5,7 @@ use feature      qw(class);
 use experimental qw(class);
 
 class Kalaclista::Context::Environment {
-  field $env : param;
+  field $env : param : reader;
 
   sub detect {
     my $class = shift;
