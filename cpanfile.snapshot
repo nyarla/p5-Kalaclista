@@ -20,10 +20,10 @@ DISTRIBUTIONS
       Class::Accessor::Lite 0.08
     requirements:
       ExtUtils::MakeMaker 6.36
-  Encode-3.25
-    pathname: D/DA/DANKOGAI/Encode-3.25.tar.gz
+  Encode-3.26
+    pathname: D/DA/DANKOGAI/Encode-3.26.tar.gz
     provides:
-      Encode 3.25
+      Encode 3.26
       Encode::Alias 2.26
       Encode::Byte 2.05
       Encode::CJKConstants 2.02
@@ -45,12 +45,12 @@ DISTRIBUTIONS
       Encode::MIME::Name 1.04
       Encode::Symbol 2.03
       Encode::TW 2.04
-      Encode::UTF_EBCDIC 3.25
+      Encode::UTF_EBCDIC 3.26
       Encode::Unicode 2.21
       Encode::Unicode::UTF7 2.11
-      Encode::XS 3.25
-      Encode::utf8 3.25
-      encoding 3.01
+      Encode::XS 3.26
+      Encode::utf8 3.26
+      encoding 3.02
     requirements:
       Exporter 5.57
       ExtUtils::MakeMaker 0
